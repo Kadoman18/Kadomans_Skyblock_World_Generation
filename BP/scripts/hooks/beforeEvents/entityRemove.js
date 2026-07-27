@@ -14,6 +14,11 @@ world.beforeEvents.entityRemove.subscribe((eventData) => {
 	const itemStack = entity.getComponent("item")?.itemStack;
 	if (itemStack.typeId !== "minecraft:sand" && itemStack.typeId !== "minecraft:gravel") return;
 	debugMsg(`Entity is ${itemStack.typeId}`);
+	// 1/8 chance not to spawn a suspicious block
+	if (Math.floor(Math.random() * 8) >= 7) {
+		debugMsg(`Chance roll failed.`);
+		return;
+	}
 	const spawnSusLocat = {
 		x: entity.location.x,
 		y: dimension.heightRange.max,
