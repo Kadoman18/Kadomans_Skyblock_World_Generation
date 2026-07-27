@@ -8,7 +8,6 @@
 			"is_summonable": true,
 			"is_experimental": false
 		},
-
 		"component_groups": {
 			"minecraft:guardian_aggressive": {
 				"minecraft:behavior.nearest_attackable_target": {
@@ -52,7 +51,6 @@
 					"priority": 4
 				}
 			},
-
 			"minecraft:guardian_passive": {
 				"minecraft:timer": {
 					"time": [1, 3],
@@ -78,7 +76,6 @@
 					]
 				}
 			},
-
 			"minecraft:guardian_transform": {
 				"minecraft:transformation": {
 					"into": "minecraft:elder_guardian",
@@ -87,7 +84,6 @@
 				}
 			}
 		},
-
 		"components": {
 			"minecraft:is_hidden_when_invisible": {},
 			"minecraft:damage_sensor": {
@@ -239,7 +235,6 @@
 			},
 			"minecraft:conditional_bandwidth_optimization": {}
 		},
-
 		"events": {
 			"become_elder": {
 				"add": {
