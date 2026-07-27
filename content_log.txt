@@ -1,1 +1,5 @@
-[FeatureRegistry][error]- *WORLD NAME* |  | no valid version passed by the caller or found in the input
+[Scripting][error]-[Kadopack v.3.0 (BP)] TypeError: cannot read property 'typeId' of undefined    at blockIsFillable (utils/dynamicLightingUtils.js:97)
+    at tryPlaceLight (utils/dynamicLightingUtils.js:77)
+    at <anonymous> (global/loops/dynamicLightingCheck.js:53)
+
+

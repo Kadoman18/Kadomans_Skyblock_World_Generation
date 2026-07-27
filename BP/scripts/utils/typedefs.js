@@ -97,4 +97,35 @@
  * @property {import("@minecraft/common").NumberRange|number} bounds - Vertical search bounds used when checking for the biome. A single number is treated as a fixed Y-level.
  */
 
+/**
+ * A single loot entry.
+ * @typedef {Object} LootEntry
+ * @property {string} path
+ * @property {number} weight
+ */
+
+/**
+ * A loot pool.
+ * @typedef {LootEntry[]} LootPool
+ */
+
+/**
+ * Loot tables for a material.
+ *
+ * Must contain a `default` pool, but may contain any number of
+ * biome-specific pools keyed by biome identifier.
+ *
+ * @typedef {Object} MaterialLootTable
+ * @property {LootPool} default
+ * @property {LootPool} [biome] Any biome ID (e.g. "minecraft:desert").
+ */
+
+/**
+ * Complete suspicious block loot table.
+ *
+ * @typedef {Object} SuspiciousLootTable
+ * @property {MaterialLootTable} sand
+ * @property {MaterialLootTable} gravel
+ */
+
 export {};

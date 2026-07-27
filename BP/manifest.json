@@ -5,14 +5,14 @@
 		"name": "Skyblock Generation (BP)",
 		"description": "Enables void world generation while keeping biome mapping",
 		"uuid": "242f5fff-aa4a-44d0-94ae-aea9bf12c39f",
-		"version": [1, 1, 30]
+		"version": [1, 1, 31]
 	},
 	"modules": [
 		{
 			"type": "data",
-			"description": "Temporary Solution to mobs not spawning in nether (netherrack roof).",
+			"description": "Added 'skyfall' mechanic for obtaining suspicious blocks and additionally made player placed suspicious blocks actually functional.",
 			"uuid": "6ed77ae8-e2ef-433b-89de-0590b2d87f17",
-			"version": [1, 1, 30]
+			"version": [1, 1, 31]
 		},
 		{
 			"type": "script",
@@ -25,9 +25,9 @@
 	"dependencies": [
 		{
 			"uuid": "874788cf-fbc0-444c-b1e6-2f53be02a126",
-			"version": [1, 0, 9]
+			"version": [1, 0, 10]
 		},
-		{ "module_name": "@minecraft/server", "version": "2.4.0" }
+		{ "module_name": "@minecraft/server", "version": "2.8.0" }
 	],
 	"metadata": { "authors": ["Kadoman18"] }
 }
