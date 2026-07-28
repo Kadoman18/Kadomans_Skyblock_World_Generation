@@ -1,6 +1,8 @@
 import { world } from "@minecraft/server";
+import { debugMsg } from "../../utils/debugUtils";
 import { scanForCrystallineWater } from "../../utils/renewAmethystUtils";
 import { replaceSusBlock } from "../../utils/suspiciousUtils";
+import { scanForDimentionalWarping } from "../../utils/endCobbleUtils";
 
 world.afterEvents.playerPlaceBlock.subscribe((eventData) => {
 	const { player, block, dimension } = eventData;
@@ -11,5 +13,8 @@ world.afterEvents.playerPlaceBlock.subscribe((eventData) => {
 		block.typeId === "minecraft:suspicious_gravel"
 	) {
 		replaceSusBlock(dimension, block);
-	}
+        }
+        if (block.typeId === "minecraft:cobblestone" && dimension.id === "minecraft:the_end") {
+                scanForDimentionalWarping(dimension, block)
+        }
 });

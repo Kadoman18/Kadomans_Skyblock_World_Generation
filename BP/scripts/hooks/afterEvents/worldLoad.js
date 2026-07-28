@@ -3,6 +3,7 @@ import { scriptWorldGen } from "../../loops/scriptWorldGen";
 import { processAmethystBuds } from "../../loops/amethystBudLoop";
 import { worldInitializer } from "../../loops/worldInitializer";
 import { decrementValutCooldowns } from "../../utils/customVaultUtils";
+import { processEndCobble } from "../../loops/endCobbleLoop";
 
 world.afterEvents.worldLoad.subscribe(() => {
 	let initialized = false;
@@ -21,6 +22,7 @@ world.afterEvents.worldLoad.subscribe(() => {
 	system.runTimeout(() => {
 		system.runInterval(() => {
 			processAmethystBuds(initialized);
+			processEndCobble(initialized);
 		}, 20);
 	}, 10);
 });

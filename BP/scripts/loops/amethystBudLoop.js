@@ -25,7 +25,7 @@ export function processAmethystBuds(initialized) {
 		}
 		if (!dimension.isChunkLoaded(block.location)) continue;
 		const geodeState = validGeode(dimension, waterBlockLoc);
-		debugMsg(`Geode State: ${geodeState}`);
+		// debugMsg(`Geode State: ${geodeState}`);
 		// Some blocks not loaded -> pause (do nothing)
 		if (geodeState === undefined) {
 			continue;
