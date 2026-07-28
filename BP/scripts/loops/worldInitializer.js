@@ -1,6 +1,7 @@
 import { world } from "@minecraft/server";
 import { registerPlayer, playerInfoMaps } from "../cache/playersCache";
 import { initializeIslands } from "../utils/islandGenUtils";
+import { initializeEnd } from "../utils/chunkUtils";
 
 export function worldInitializer() {
 	// Wait until at least one player exists
@@ -9,8 +10,9 @@ export function worldInitializer() {
 	// Initialize player registry
 	for (const player of allPlayers) {
 		registerPlayer(player);
-		console.log(`Initialized player registry with ${playerInfoMaps.size} players.`);
+		// console.log(`Initialized player registry with ${playerInfoMaps.size} players.`);
 		initializeIslands(player);
+		initializeEnd(world.getDimension("minecraft:the_end"));
 	}
 	return true;
 }

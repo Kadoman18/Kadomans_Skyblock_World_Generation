@@ -3,6 +3,29 @@ import { coordsString, debugMsg, typeIdify } from "../utils/debugUtils";
 import { calculateOffsets } from "../utils/mathUtils";
 
 /**
+ * Initializes the End dimension by placing a single block for the portal structure to generate on.
+ *
+ * @param {import("@minecraft/server").Dimension} end - The end dimension.
+ * @returns {boolean}
+ */
+export function initializeEnd(end) {
+	if (world.getDynamicProperty(`kado:${end.id.replaceAll("minecraft:", "")}_initialized`))
+		return true;
+	const origin = { x: 0, y: 59, z: 0 };
+	createTickingArea(end, origin, "End_Initializer");
+	system.run(async () => {
+		await waitForChunkLoaded(end, origin);
+		end.setBlockType(origin, "minecraft:end_stone");
+		system.runTimeout(() => {
+			removeTickingArea(end, "End_Initializer");
+		}, 20);
+	});
+	world.setDynamicProperty(`kado:${end.id.replaceAll("minecraft:", "")}_initialized`, true);
+	debugMsg(`End Initialized`);
+	return true;
+}
+
+/**
  * Resolves once the chunk containing the given location is loaded.
  *
  * Side effects:
@@ -34,7 +57,11 @@ export function waitForChunkLoaded(dimension, location, intervalTicks = 20, time
 
 			if (waited >= timeoutTicks) {
 				system.clearRun(check);
-				reject(new Error("Chunk load timeout"));
+				reject(
+					new Error(
+						`Chunk load timeout\nDimension: ${dimension.id}\nLocation: ${coordsString(location)}`,
+					),
+				);
 			}
 		}, intervalTicks);
 	});
@@ -47,24 +74,23 @@ export function waitForChunkLoaded(dimension, location, intervalTicks = 20, time
  * - The caller is responsible for removing the ticking area via `removeTickingArea`.
  *
  * @param {import("@minecraft/server").Dimension} dimension - Dimension in which to create the ticking area.
- * @param {number} chunkX - Chunk X coordinate.
- * @param {number} chunkZ - Chunk Z coordinate.
- * @returns {string} Identifier of the created ticking area.
+ * @param {import("@minecraft/server").Vector3} location - The coordinates at which the ticking area should be created.
+ * @param {string} name - Identifier to assign to the ticking area.
  */
 export function createTickingArea(dimension, location, name) {
 	dimension.runCommand(`tickingarea add circle ${coordsString(location, "command")} 2 ${name}`);
-	debugMsg(`Ticking area "${name}" created at ${coordsString(location)}`);
+	// debugMsg(`Ticking area "${name}" created at ${coordsString(location)}`);
 }
 
 /**
  * Removes a previously created ticking area by name.
  *
  * @param {import("@minecraft/server").Dimension} dimension - Target dimension.
- * @param {string} name - Ticking area identifier.
+ * @param {string} name - Identifier assigned to the ticking area.
  */
 export function removeTickingArea(dimension, name) {
 	dimension.runCommand(`tickingarea remove ${name}`);
-	debugMsg(`Ticking area "${name}" removed`);
+	// debugMsg(`Ticking area "${name}" removed`);
 }
 
 /**
@@ -434,11 +460,11 @@ export function findAllBlocksInVolume(dimension, volume, blockType) {
 /**
  * Returns all blocks within a Manhattan (taxicab) distance of the center, taking an optional block type filter.
  *
- * @param {Dimension} dimension
- * @param {{x:number, y:number, z:number}} center
- * @param {number} distance
- * @param {string?} filter
- * @returns {Block[]}
+ * @param {Dimension} dimension - The target dimension to check.
+ * @param {import("@minecraft/server").Vector3} center - Location to check.
+ * @param {number} distance - Distance to check from center.
+ * @param {string?} filter - Optional block type id to filter for.
+ * @returns {Block[]} An array of the blocks found.
  */
 export function getBlocksInTaxicabDistance(dimension, center, distance, filter = undefined) {
 	const blocks = [];
@@ -452,9 +478,9 @@ export function getBlocksInTaxicabDistance(dimension, center, distance, filter =
 					y: center.y + distanceY,
 					z: center.z + distanceZ,
 				});
-                                if (filter && block.typeId === filter) {
+				if (filter && block.typeId === filter) {
 					blocks.push(block);
-                                }
+				}
 				if (!filter) {
 					blocks.push(block);
 				}
