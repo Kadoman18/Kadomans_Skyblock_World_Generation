@@ -17,6 +17,11 @@
 				"minecraft:loot": {
 					"table": "loot_tables/gameplay/lush_cave_fishing.json"
 				}
+			},
+			"loot_deep_dark": {
+				"minecraft:loot": {
+					"table": "loot_tables/gameplay/deep_dark_fishing.json"
+				}
 			}
 		},
 
@@ -66,6 +71,17 @@
 						},
 						"add": {
 							"component_groups": ["loot_lush_caves"]
+						}
+					},
+					{
+						"filters": {
+							"test": "has_biome_tag",
+							"subject": "self",
+							"operator": "==",
+							"value": "deep_dark"
+						},
+						"add": {
+							"component_groups": ["loot_deep_dark"]
 						}
 					}
 				]
