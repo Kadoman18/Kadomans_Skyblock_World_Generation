@@ -1,42 +1,34 @@
-import { world, BlockVolume } from "@minecraft/server";
+import { world, BlockVolume, system } from "@minecraft/server";
 import { debugMsg, coordsString } from "../../utils/debugUtils";
+import { createRadiusVolume } from "../../utils/chunkUtils";
 
 world.afterEvents.projectileHitBlock.subscribe((eventData) => {
-	const { dimension, location, projectile, source, hitVector } = eventData;
-	const { face, block, faceLocation } = eventData.getBlockHit();
+	const { dimension, location, projectile, source } = eventData;
+	const { face } = eventData.getBlockHit();
 	if (projectile.typeId !== "minecraft:splash_potion") return;
-	debugMsg(`Destroyed Potion Id: ${projectile.id}`);
-	for (const tag of source.getTags().filter((tag) => tag.startsWith("kado:isThickPotion-"))) {
-		debugMsg(`Pre Filter..\nChecking Tag: ${tag}`);
-		const storedId = tag.replace("kado:isThickPotion-", "");
-		debugMsg(`Stored Id: ${storedId}\nProjectile: ${projectile.id}`);
-		if (storedId === projectile.id) {
-			debugMsg(`Stripped Tag Matches Projectile Id.`);
-			const removed = source.removeTag(tag);
-			debugMsg(`Tag: ${tag} removed - ${removed}`);
-			// debugMsg(`Potion hit face: "${face}" at ${coordsString(location)}`);
-			let effectCenter = getEffectCenter(face, location);
-			//debugMsg(`Effect location calculated to ${coordsString(effectCenter)}.`);
-			const radius = 1.4;
-			const blockHitsVol = new BlockVolume(
-				{
-					x: effectCenter.x + radius,
-					y: effectCenter.y + radius,
-					z: effectCenter.z + radius,
-				},
-				{
-					x: effectCenter.x - radius,
-					y: effectCenter.y - radius,
-					z: effectCenter.z - radius,
-				},
-			);
-			const blockHits = dimension.getBlocks(blockHitsVol, {
-				includeTypes: ["minecraft:stone"],
-			});
-			dimension.fillBlocks(blockHits, "minecraft:deepslate");
-		}
-	}
+	const tag = source.getTags().find((tag) => getStoredProjectileId(tag) === projectile.id);
+	if (!tag) return;
+	const removeTag = source.removeTag(tag);
+	// debugMsg(`Tag: ${tag} removed - ${removed}`);
+	const effectCenter = getEffectCenter(face, location);
+	const radius = 1.4;
+	const blockHits = dimension.getBlocks(createRadiusVolume(effectCenter, 1.4), {
+		includeTypes: ["minecraft:stone"],
+	});
+	dimension.fillBlocks(blockHits, "minecraft:deepslate");
 });
+
+/**
+ * Takes a stored splash thick potion Tag identifier and parses out the projectile id.
+ *
+ * @param {string} tag - The full identifier of the tag.
+ * @returns {string} The projectile id.
+ */
+function getStoredProjectileId(tag) {
+	const tagPrefix = "kado:isThickPotion-";
+	return tag.startsWith(tagPrefix) ? tag.slice(tagPrefix.length).split("@")[0] : undefined;
+}
+
 /**
  *
  * @param {string} face - Block face the potion hit.

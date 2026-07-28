@@ -489,3 +489,25 @@ export function getBlocksInTaxicabDistance(dimension, center, distance, filter =
 	}
 	return blocks;
 }
+
+/**
+ * Creates a BlockVolume by taking a center point and a radius.
+ *
+ * @param {import("@minecraft/server").Vector3} center - The center of the volume.
+ * @param {number} radius - The radius of the volume desired.
+ * @returns {import("@minecraft/server").BlockVolume}
+ */
+export function createRadiusVolume(center, radius) {
+	return new BlockVolume(
+		{
+			x: center.x + radius,
+			y: center.y + radius,
+			z: center.z + radius,
+		},
+		{
+			x: center.x - radius,
+			y: center.y - radius,
+			z: center.z - radius,
+		},
+	);
+}
