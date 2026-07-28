@@ -4,29 +4,38 @@ import { debugMsg, coordsString } from "../../utils/debugUtils";
 world.afterEvents.projectileHitBlock.subscribe((eventData) => {
 	const { dimension, location, projectile, source, hitVector } = eventData;
 	const { face, block, faceLocation } = eventData.getBlockHit();
-	if (projectile.typeId !== "minecraft:splash_potion" || !source.hasTag("kado:threwThickPotion"))
-		return;
-	source.removeTag("kado:threwThickPotion");
-	debugMsg(`Potion hit face: "${face}" at ${coordsString(location)}`);
-	let effectCenter = getEffectCenter(face, location);
-	debugMsg(`Effect location calculated to ${coordsString(effectCenter)}.`);
-	const radius = 1.4;
-	const blockHitsVol = new BlockVolume(
-		{
-			x: effectCenter.x + radius,
-			y: effectCenter.y + radius,
-			z: effectCenter.z + radius,
-		},
-		{
-			x: effectCenter.x - radius,
-			y: effectCenter.y - radius,
-			z: effectCenter.z - radius,
-		},
-	);
-	const blockHits = dimension.getBlocks(blockHitsVol, {
-		includeTypes: ["minecraft:stone"],
-	});
-	dimension.fillBlocks(blockHits, "minecraft:deepslate");
+	if (projectile.typeId !== "minecraft:splash_potion") return;
+	debugMsg(`Destroyed Potion Id: ${projectile.id}`);
+	for (const tag of source.getTags().filter((tag) => tag.startsWith("kado:isThickPotion-"))) {
+		debugMsg(`Pre Filter..\nChecking Tag: ${tag}`);
+		const storedId = tag.replace("kado:isThickPotion-", "");
+		debugMsg(`Stored Id: ${storedId}\nProjectile: ${projectile.id}`);
+		if (storedId === projectile.id) {
+			debugMsg(`Stripped Tag Matches Projectile Id.`);
+			const removed = source.removeTag(tag);
+			debugMsg(`Tag: ${tag} removed - ${removed}`);
+			// debugMsg(`Potion hit face: "${face}" at ${coordsString(location)}`);
+			let effectCenter = getEffectCenter(face, location);
+			//debugMsg(`Effect location calculated to ${coordsString(effectCenter)}.`);
+			const radius = 1.4;
+			const blockHitsVol = new BlockVolume(
+				{
+					x: effectCenter.x + radius,
+					y: effectCenter.y + radius,
+					z: effectCenter.z + radius,
+				},
+				{
+					x: effectCenter.x - radius,
+					y: effectCenter.y - radius,
+					z: effectCenter.z - radius,
+				},
+			);
+			const blockHits = dimension.getBlocks(blockHitsVol, {
+				includeTypes: ["minecraft:stone"],
+			});
+			dimension.fillBlocks(blockHits, "minecraft:deepslate");
+		}
+	}
 });
 /**
  *
