@@ -1,6 +1,6 @@
-import { BlockCustomComponent, world, ItemStack, system } from "@minecraft/server";
+import { world, ItemStack, system } from "@minecraft/server";
 import { playerInfoMaps } from "../cache/playersCache";
-import { ticksToTime, debugMsg, coordsString } from "../utils/debugUtils";
+import { debugMsg, coordsString } from "../utils/debugUtils";
 import { randomNum } from "../utils/mathUtils";
 import {
 	makeVaultCooldownId,
@@ -14,7 +14,7 @@ import {
 } from "../utils/customVaultUtils";
 import { applyPermsToBlock } from "../utils/chunkUtils";
 
-/** @type {BlockCustomComponent} */
+/** @type {import("@minecraft/server").BlockCustomComponent} */
 export const kadoVault = {
 	onTick(eventData) {
 		const { block, dimension } = eventData;
@@ -30,24 +30,7 @@ export const kadoVault = {
 			z: block.location.z + randomNum(0.1, 0.9, false),
 		};
 		dimension.spawnParticle("minecraft:basic_smoke_particle", particleLoc);
-		/*
 		// World-level, per player cooldown ticking
-		let anyCooldownActive = false;
-		for (const playerInfoMap of playerInfoMaps.values()) {
-			const player = playerInfoMap.player;
-			const cooldownId = makeVaultCooldownId(block, player);
-			const cooldown = world.getDynamicProperty(cooldownId) ?? 0;
-			if (cooldown > 0) {
-				const next = Math.max(cooldown - 10, 0);
-				world.setDynamicProperty(cooldownId, next);
-				anyCooldownActive = true;
-				if (next % 600 === 0 || cooldown === 6000) {
-					const time = ticksToTime(next);
-					debugMsg(`${cooldownId}] Cooldown: ${time.minutes}m ${time.seconds}s`, false);
-				}
-			}
-		}
-                */
 		let anyCooldownActive = false;
 		for (const info of playerInfoMaps.values()) {
 			const player = info.player;

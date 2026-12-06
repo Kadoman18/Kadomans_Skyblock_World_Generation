@@ -1,5 +1,5 @@
 import { world } from "@minecraft/server";
-import { validGeode, randomBudAmDelay } from "../utils/renewAmethystUtils";
+import { validGeode } from "../utils/renewAmethystUtils";
 import { parseCoordsFromId } from "../utils/mathUtils";
 import { debugMsg, ticksToTime, coordsString } from "../utils/debugUtils";
 

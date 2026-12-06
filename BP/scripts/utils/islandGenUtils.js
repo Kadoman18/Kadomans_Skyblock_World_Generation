@@ -1,6 +1,6 @@
-import { StructureManager, world, system } from "@minecraft/server";
+import { world, system } from "@minecraft/server";
 import { getIslands } from "../registry/islandDefs";
-import { coordsString, debugMsg } from "./debugUtils";
+import { debugMsg } from "./debugUtils";
 import { calculateOffsets } from "./mathUtils";
 import { createTickingArea, removeTickingArea, waitForChunkLoaded } from "./chunkUtils";
 

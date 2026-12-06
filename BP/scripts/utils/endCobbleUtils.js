@@ -1,6 +1,5 @@
 import { world } from "@minecraft/server";
 import { getBlocksInTaxicabDistance } from "./chunkUtils";
-import { processEndCobble } from "../loops/endCobbleLoop";
 import { coordsString, debugMsg } from "./debugUtils";
 
 /**

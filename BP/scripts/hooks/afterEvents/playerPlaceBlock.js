@@ -1,5 +1,4 @@
 import { world } from "@minecraft/server";
-import { debugMsg } from "../../utils/debugUtils";
 import { scanForCrystallineWater } from "../../utils/renewAmethystUtils";
 import { replaceSusBlock } from "../../utils/suspiciousUtils";
 import { scanForDimentionalWarping } from "../../utils/endCobbleUtils";

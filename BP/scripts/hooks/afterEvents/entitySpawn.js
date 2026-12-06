@@ -6,9 +6,8 @@ world.afterEvents.entitySpawn.subscribe((eventData) => {
 	if (entity.typeId !== "minecraft:splash_potion") return;
 	system.runTimeout(() => {
 		const source = entity.getComponent("minecraft:projectile")?.owner;
-		debugMsg(`Player has Tag: ${source.hasTag("kado:threwThickPotion")}`);
 		if (source?.typeId !== "minecraft:player" || !source?.hasTag("kado:threwThickPotion")) return;
 		source.removeTag("kado:threwThickPotion");
-		source.addTag(`kado:isThickPotion-${entity.id}`);
+		source.addTag(`kado:isThickPotion-${entity.id}@${system.currentTick}`);
 	}, 1);
 });

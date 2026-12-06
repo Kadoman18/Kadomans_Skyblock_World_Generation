@@ -1,5 +1,5 @@
 import { world } from "@minecraft/server";
-import { registerPlayer, playerInfoMaps } from "../cache/playersCache";
+import { registerPlayer } from "../cache/playersCache";
 import { initializeIslands } from "../utils/islandGenUtils";
 import { initializeEnd } from "../utils/chunkUtils";
 

@@ -1,33 +1,38 @@
 {
 	"format_version": 2,
 	"header": {
-		"min_engine_version": [1, 21, 130],
 		"name": "Skyblock Generation (BP)",
 		"description": "Enables void world generation while keeping biome mapping",
 		"uuid": "242f5fff-aa4a-44d0-94ae-aea9bf12c39f",
-		"version": [1, 1, 31]
+		"version": [1, 1, 33],
+		"min_engine_version": [1, 21, 130]
 	},
 	"modules": [
 		{
 			"type": "data",
-			"description": "Added 'skyfall' mechanic for obtaining suspicious blocks and additionally made player placed suspicious blocks actually functional.",
 			"uuid": "6ed77ae8-e2ef-433b-89de-0590b2d87f17",
-			"version": [1, 1, 31]
+			"version": [1, 1, 33],
+			"description": "Updated overworld block filter for the Wilderness Bound Update."
 		},
 		{
 			"type": "script",
-			"language": "javascript",
-			"entry": "main.js",
 			"uuid": "cea341c2-f4b4-457b-9fcf-c53d9c0744ed",
-			"version": [1, 3, 8]
+			"version": [1, 3, 8],
+			"language": "javascript",
+			"entry": "main.js"
 		}
 	],
 	"dependencies": [
 		{
-			"uuid": "874788cf-fbc0-444c-b1e6-2f53be02a126",
-			"version": [1, 0, 10]
+			"version": [1, 0, 12],
+			"uuid": "874788cf-fbc0-444c-b1e6-2f53be02a126"
 		},
-		{ "module_name": "@minecraft/server", "version": "2.8.0" }
+		{
+			"version": "2.11.0",
+			"module_name": "@minecraft/server"
+		}
 	],
-	"metadata": { "authors": ["Kadoman18"] }
+	"metadata": {
+		"authors": ["Kadoman18"]
+	}
 }
