@@ -7,5 +7,5 @@ world.afterEvents.itemUse.subscribe((eventData) => {
 		itemStack.localizationKey !== "%potion.thick.splash.name"
 	)
 		return;
-	const addTag = source.addTag("kado:threwThickPotion");
+	source.addTag("kado:threwThickPotion");
 });

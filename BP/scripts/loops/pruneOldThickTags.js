@@ -1,11 +1,5 @@
-<<<<<<< HEAD
 import { system } from "@minecraft/server";
 import { playerInfoMaps } from "../cache/playersCache";
-=======
-import { world, system } from "@minecraft/server";
-import { playerInfoMaps } from "../cache/playersCache";
-import { debugMsg } from "../utils/debugUtils";
->>>>>>> refs/remotes/origin/main
 
 /**
  * Removes old tags associated with the renewable deepslate 'thick splash potion' mechanic.
@@ -20,12 +14,8 @@ export function pruneOldThickTags(initialized) {
 		for (const tag of player.getTags().filter((tag) => tag.startsWith("kado:isThickPotion-"))) {
 			const idTime = tag.replace("kado:isThickPotion-", "").split("@")[1];
 			if (system.currentTick - idTime > 100) {
-<<<<<<< HEAD
 				player.removeTag(tag);
-=======
 				const removeTag = player.removeTag(tag);
-				//debugMsg(`Old Tag: ${tag} removed - ${removed}`);
->>>>>>> refs/remotes/origin/main
 			}
 		}
 	}
