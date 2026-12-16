@@ -9,13 +9,11 @@ import { playerInfoMaps } from "../cache/playersCache";
 export function pruneOldThickTags(initialized) {
 	if (!initialized) return;
 	for (const playerInfoMap of playerInfoMaps.values()) {
-		const { player, genRadius } = playerInfoMap;
-		const { dimension } = player;
+		const { player } = playerInfoMap;
 		for (const tag of player.getTags().filter((tag) => tag.startsWith("kado:isThickPotion-"))) {
 			const idTime = tag.replace("kado:isThickPotion-", "").split("@")[1];
-			if (system.currentTick - idTime > 100) {
+			if (system.currentTick - idTime > 250) {
 				player.removeTag(tag);
-				const removeTag = player.removeTag(tag);
 			}
 		}
 	}

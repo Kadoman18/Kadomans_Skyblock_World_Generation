@@ -4,20 +4,20 @@
 		"name": "Skyblock Generation (RP)",
 		"description": "Enables void world generation while keeping biome mapping",
 		"uuid": "874788cf-fbc0-444c-b1e6-2f53be02a126",
-		"version": [1, 0, 12],
+		"version": [1, 0, 13],
 		"min_engine_version": [1, 21, 130]
 	},
 	"modules": [
 		{
 			"type": "resources",
 			"uuid": "8f9da2b6-1982-4387-b482-f4d19bf1dfcf",
-			"version": [1, 0, 11],
+			"version": [1, 0, 13],
 			"description": "Added Stable Air."
 		}
 	],
 	"dependencies": [
 		{
-			"version": [1, 1, 33],
+			"version": [1, 1, 34],
 			"uuid": "242f5fff-aa4a-44d0-94ae-aea9bf12c39f"
 		}
 	],
